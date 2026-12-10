@@ -1111,20 +1111,25 @@
 }
 
 /* Products mega menu: viewport-anchored, never overflows the window */
-.products-mega{
+.mega-menu.products-mega{
+  display:block;
   position:fixed;
   left:0;
   right:0;
   top:68px;
   translate:none;
+  transform:none;
   margin-inline:auto;
   width:min(940px,calc(100vw - 32px));
   max-width:calc(100vw - 24px);
   max-height:min(80vh,720px);
   overflow-y:auto;
+  box-sizing:border-box;
+  grid-template-columns:none;
   padding:0;
   border-radius:18px;
 }
+.nav-dropdown:hover .mega-menu.products-mega,.nav-dropdown:focus-within .mega-menu.products-mega{transform:none}
 .products-mega .mega-feature{padding:16px 18px 0}
 .products-mega .mega-feature-link{display:grid;gap:5px;padding:16px 20px;border-radius:14px;border:1px solid #f3d6b8;background:linear-gradient(112deg,#fff4e6,#fffaf3);color:var(--orange);text-decoration:none;transition:.2s}
 .products-mega .mega-feature-link:hover{border-color:var(--orange);box-shadow:0 8px 22px rgba(232,93,26,.12);transform:translateY(-1px)}
