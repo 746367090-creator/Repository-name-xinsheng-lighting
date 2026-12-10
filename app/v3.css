@@ -1110,8 +1110,21 @@
   margin-top: 0 !important;
 }
 
-/* Products mega menu: featured banner + two balanced columns */
-.products-mega{display:block;width:min(940px,calc(100vw - 48px));max-height:min(80vh,720px);overflow-y:auto;padding:0;border-radius:18px}
+/* Products mega menu: viewport-anchored, never overflows the window */
+.products-mega{
+  position:fixed;
+  left:0;
+  right:0;
+  top:68px;
+  translate:none;
+  margin-inline:auto;
+  width:min(940px,calc(100vw - 32px));
+  max-width:calc(100vw - 24px);
+  max-height:min(80vh,720px);
+  overflow-y:auto;
+  padding:0;
+  border-radius:18px;
+}
 .products-mega .mega-feature{padding:16px 18px 0}
 .products-mega .mega-feature-link{display:grid;gap:5px;padding:16px 20px;border-radius:14px;border:1px solid #f3d6b8;background:linear-gradient(112deg,#fff4e6,#fffaf3);color:var(--orange);text-decoration:none;transition:.2s}
 .products-mega .mega-feature-link:hover{border-color:var(--orange);box-shadow:0 8px 22px rgba(232,93,26,.12);transform:translateY(-1px)}
@@ -1132,7 +1145,16 @@
 .products-mega .mega-link-grid a{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .products-mega .mega-link-grid a svg{opacity:0;flex:0 0 auto;transition:.15s}
 .products-mega .mega-link-grid a:hover svg{opacity:1}
-@media(max-width:1100px){.products-mega{width:min(760px,calc(100vw - 32px))}.products-mega .mega-columns{gap:14px;padding:14px}.products-mega .mega-column+.mega-column{padding-left:14px}}
+@media(max-width:1100px){
+  .products-mega{width:min(760px,calc(100vw - 24px))}
+  .products-mega .mega-columns{gap:12px;padding:12px}
+  .products-mega .mega-column+.mega-column{padding-left:12px}
+}
+@media(max-width:900px){
+  .products-mega .mega-columns{grid-template-columns:1fr}
+  .products-mega .mega-column+.mega-column{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:12px}
+  .products-mega .mega-feature{padding:12px 12px 0}
+}
 @media(max-width:980px){.products-mega{display:none}}
 .mobile-products-group{display:grid;gap:6px}
 .mobile-section-label{display:block;margin:14px 0 4px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#9d8d7e}
