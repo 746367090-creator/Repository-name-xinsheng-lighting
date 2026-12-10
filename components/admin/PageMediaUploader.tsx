@@ -22,7 +22,7 @@ export default function PageMediaUploader({ currentCount = 0 }: { currentCount?:
     for (const file of selected) {
       const extension = file.name.split(".").pop()?.replace(/[^a-zA-Z0-9]/g, "") || "bin";
       const path = `pages/${new Date().getFullYear()}/${crypto.randomUUID()}.${extension}`;
-      const { error } = await client.storage.from("media").upload(path, file, { contentType: file.type, upsert: false });
+      const { error } = await client.storage.from("media").upload(path, file, { contentType: file.type, cacheControl: "31536000", upsert: false });
       if (error) { setMessage(`Upload failed: ${error.message}`); continue; }
       const { data } = client.storage.from("media").getPublicUrl(path);
       completed.push({ type: file.type.startsWith("video/") ? "video" : "image", url: data.publicUrl, alt: file.name });

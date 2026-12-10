@@ -71,7 +71,7 @@ export default function ProductMediaManager({ existing = [], productId }: { exis
     }
     const extension = file.name.split(".").pop()?.replace(/[^a-zA-Z0-9]/g, "") || "bin";
     const path = `${new Date().getFullYear()}/${crypto.randomUUID()}.${extension}`;
-    const { error } = await client.storage.from("media").upload(path, file, { contentType: file.type, upsert: false });
+    const { error } = await client.storage.from("media").upload(path, file, { contentType: file.type, cacheControl: "31536000", upsert: false });
     if (error) {
       setSlots(current => current.map(slot => slot.token === token ? { ...slot, uploading: false, error: error.message } : slot));
       return;

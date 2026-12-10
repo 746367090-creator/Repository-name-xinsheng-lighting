@@ -29,6 +29,7 @@ export default function WhyImageUploader({
    .from("media")
    .upload(path,file,{
     contentType:file.type,
+    cacheControl:"31536000",
     upsert:false
    });
 

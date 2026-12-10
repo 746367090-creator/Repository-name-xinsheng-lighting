@@ -53,7 +53,7 @@ export default function RichTextEditor({ name, defaultValue = "", label, enableI
       const client=createClient();
       const extension=file.name.split(".").pop()?.replace(/[^a-zA-Z0-9]/g,"") || "jpg";
       const path=`guides/${crypto.randomUUID()}.${extension}`;
-      const {error}=await client.storage.from("media").upload(path,file,{contentType:file.type,upsert:false});
+      const {error}=await client.storage.from("media").upload(path,file,{contentType:file.type,cacheControl:"31536000",upsert:false});
       if(error)throw error;
       const {data}=client.storage.from("media").getPublicUrl(path);
       const image=document.createElement("img");image.src=data.publicUrl;image.alt=file.name;image.style.maxWidth="100%";

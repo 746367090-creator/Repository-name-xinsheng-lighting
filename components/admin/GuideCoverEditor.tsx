@@ -13,7 +13,7 @@ export default function GuideCoverEditor({ existing = "", existingType = "image"
       const client = createClient();
       const extension = file.name.split(".").pop()?.replace(/[^a-zA-Z0-9]/g, "") || "jpg";
       const path = `guides/${crypto.randomUUID()}.${extension}`;
-      const {error} = await client.storage.from("media").upload(path, file, {contentType:file.type,upsert:false});
+      const {error} = await client.storage.from("media").upload(path, file, {contentType:file.type,cacheControl:"31536000",upsert:false});
       if (error) throw error;
       const {data} = client.storage.from("media").getPublicUrl(path);
       setCover(data.publicUrl);setMessage("图片已上传，点击 Save Content 发布 / Click Save Content to publish.");
