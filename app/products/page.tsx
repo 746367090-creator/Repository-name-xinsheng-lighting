@@ -1,7 +1,8 @@
 import SectionHead from "@/components/SectionHead";
 import AllProductsBrowser from "@/components/AllProductsBrowser";
 import { getCategories, getPage, getProducts, getGallery } from "@/lib/queries";
-import { getCategoryGroups, childrenForGroup, isMenuHidden } from "@/lib/category-groups";
+import { getCategoryGroups, childrenForGroup } from "@/lib/category-groups";
+import { isMenuHidden } from "@/lib/category-groups-shared";
 export const metadata={title:"All Products",description:"Search and browse all Xinshern lighting products by category."};
 export default async function Products({searchParams}:{searchParams:{category?:string}}){const[all,categoryRows,page,catalog,groupConfig]=await Promise.all([getProducts(),getCategories(),getPage("products"),getGallery("catalog"),getCategoryGroups()]);
 const latestCatalog=catalog[0];const selected=searchParams.category,groupChildren=selected?childrenForGroup(groupConfig,selected):[],selectedSet=groupChildren.length?new Set(groupChildren):null;

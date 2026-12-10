@@ -5,8 +5,8 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import LanguageSwitcher from "./LanguageSwitcher";
 const links = [["/", "Home"], ["/oem-odm", "OEM / ODM"], ["/factory", "Factory"], ["/applications", "Applications"], ["/search", "Product Search"], ["/about", "About Us"], ["/resources", "Resources"]];
-import type { CategoryGroup } from "@/lib/category-groups";
-import { isMenuHidden } from "@/lib/category-groups";
+import type { CategoryGroup } from "@/lib/category-groups-shared";
+import { isMenuHidden } from "@/lib/category-groups-shared";
 export default function Header({ categories, groups = [] }: { categories: string[]; groups?: CategoryGroup[] }) {
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
