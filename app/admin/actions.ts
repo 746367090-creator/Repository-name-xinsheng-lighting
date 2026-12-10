@@ -1,5 +1,6 @@
 "use server";
 import{createClient}from"@/lib/supabase/server";import{revalidatePath}from"next/cache";import{redirect}from"next/navigation";import type{MediaItem,Spec,QA}from"@/lib/types";
+import type{CategoryChildrenMap,L2Category}from"@/lib/category-groups-shared";
 import { homepageFields } from "@/lib/homepage";
 import { notifyPublicPaths } from "@/lib/indexing";
 export type ProductActionState={error?:string};
@@ -38,7 +39,33 @@ export async function updateProductSortOrder(id:string,form:FormData){const raw=
 export async function createCategory(form:FormData){const s=requiredClient();const name=String(form.get("name")||"").trim();if(!name)throw new Error("Category name is required.");const payload={name,slug:String(form.get("slug")||slugify(name)),description:String(form.get("description")||""),sort_order:Number(form.get("sort_order")||0),published:form.get("published")==="on"};const{error}=await s.from("product_categories").insert(payload);if(error)throw error;revalidatePath("/products");revalidatePath("/");redirect("/admin/categories")}
 export async function updateCategory(id:string,form:FormData){const s=requiredClient();const name=String(form.get("name")||"").trim();if(!name)throw new Error("Category name is required.");const payload={name,slug:String(form.get("slug")||slugify(name)),description:String(form.get("description")||""),sort_order:Number(form.get("sort_order")||0),published:form.get("published")==="on"};const{error}=await s.from("product_categories").update(payload).eq("id",id);if(error)throw error;revalidatePath("/products");revalidatePath("/");redirect("/admin/categories")}
 export async function deleteCategory(id:string){const s=requiredClient();const{error}=await s.from("product_categories").delete().eq("id",id);if(error)throw error;revalidatePath("/products");revalidatePath("/")}
-export async function saveCategoryGroups(form:FormData){const s=requiredClient();const groupsJson=String(form.get("groups")||"[]");let groups:unknown;try{groups=JSON.parse(groupsJson)}catch{throw new Error("Invalid group data.")}if(!Array.isArray(groups))throw new Error("Invalid group data.");const clean=(groups as any[]).map(g=>({name:String(g?.name||"").trim(),slug:String(g?.slug||"").trim(),children:(Array.isArray(g?.children)?g.children:[]).map((c:unknown)=>String(c).trim()).filter(Boolean)})).filter(g=>g.name&&g.children.length);const{error}=await s.from("site_settings").upsert({key:"category_groups",value:{groups:clean}});if(error)throw error;revalidatePath("/");revalidatePath("/products");redirect("/admin/categories")}
+export async function saveCategoryChildren(parentId:string,form:FormData){
+  const s=requiredClient();
+  const raw=String(form.get("children_json")||"[]");
+  let list:unknown;
+  try{list=JSON.parse(raw)}catch{throw new Error("Invalid L2 category data.")}
+  if(!Array.isArray(list))throw new Error("Invalid L2 category data.");
+  const children:L2Category[]=(list as any[]).map(x=>{
+    const name=String(x?.name||"").trim();
+    if(!name)return null;
+    return{
+      id:String(x?.id||"").trim()||crypto.randomUUID(),
+      parentId,
+      name,
+      slug:String(x?.slug||"").trim()||slugify(name),
+      sort_order:Number(x?.sort_order||0)||0,
+      published:x?.published!==false
+    };
+  }).filter(Boolean) as L2Category[];
+  const {data:existing,error:readError}=await s.from("site_settings").select("value").eq("key","category_children").maybeSingle();
+  if(readError)throw readError;
+  const stored=existing?.value;
+  const map:CategoryChildrenMap=stored&&typeof stored==="object"&&!Array.isArray(stored)?stored as CategoryChildrenMap:{};
+  map[parentId]=children;
+  const{error}=await s.from("site_settings").upsert({key:"category_children",value:map});
+  if(error)throw error;
+  revalidatePath("/");revalidatePath("/products");revalidatePath("/admin/categories");
+}
 export async function savePage(slug:string,existing:MediaItem[],form:FormData){const s=requiredClient();const fresh=await uploadFiles(form);
 const heroUpload = slug === "oem-odm"
   ? await uploadFiles(form, "oem_hero_image_file")

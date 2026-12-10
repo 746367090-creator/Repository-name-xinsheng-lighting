@@ -1,25 +1,52 @@
-import { getSetting } from "./queries";
-import { isMenuHidden, DEFAULT_CATEGORY_GROUPS } from "./category-groups-shared";
-import type { CategoryGroup, CategoryGroupsConfig } from "./category-groups-shared";
-export type { CategoryGroup, CategoryGroupsConfig } from "./category-groups-shared";
+import { getSetting, getCategories } from "./queries";
+import { isMenuHidden } from "./category-groups-shared";
+import type { CategoryGroup, CategoryGroupsConfig, CategoryChildrenMap, L2Category } from "./category-groups-shared";
+export type { CategoryGroup, CategoryGroupsConfig, L2Category, CategoryChildrenMap } from "./category-groups-shared";
 export { isMenuHidden, HIDDEN_MENU_CATEGORIES } from "./category-groups-shared";
 
-function cleanGroups(groups: CategoryGroup[]): CategoryGroup[] {
-  return groups
-    .filter(Boolean)
-    .map(group => ({
-      ...group,
-      children: [...new Set((group.children || []).filter(child => child && !isMenuHidden(child)))],
-    }));
+function slugify(name: string): string {
+  return name.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
-export async function getCategoryGroups(): Promise<CategoryGroupsConfig> {
-  const row = await getSetting("category_groups");
-  const value = row?.value as CategoryGroupsConfig | undefined;
-  if (value && Array.isArray(value.groups) && value.groups.length) {
-    return { groups: cleanGroups(value.groups) };
+function cleanChildren(children: L2Category[]): L2Category[] {
+  return [...new Map(
+    (children || [])
+      .filter(c => c && c.name && !isMenuHidden(c.name))
+      .map(c => [c.id || c.name, c] as [string, L2Category])
+  ).values()]
+    .sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0) || a.name.localeCompare(b.name));
+}
+
+// Read the level-2 categories map from site_settings under "category_children".
+export async function getCategoryChildren(): Promise<CategoryChildrenMap> {
+  const row = await getSetting("category_children");
+  const value = row?.value as CategoryChildrenMap | undefined;
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  const out: CategoryChildrenMap = {};
+  for (const [parentId, list] of Object.entries(value)) {
+    if (Array.isArray(list)) out[parentId] = cleanChildren(list);
   }
-  return { groups: cleanGroups(DEFAULT_CATEGORY_GROUPS.groups) };
+  return out;
+}
+
+// Build a two-level menu config: every level-1 category that has published
+// level-2 children becomes a group; level-1 categories with no children remain
+// standalone and are rendered under "More categories" by the Header.
+export async function getCategoryGroups(): Promise<CategoryGroupsConfig> {
+  const [categoryRows, childrenMap] = await Promise.all([getCategories(true), getCategoryChildren()]);
+  const groups: CategoryGroup[] = [];
+  for (const category of categoryRows) {
+    if (isMenuHidden(category.name) || category.published === false) continue;
+    const children = (childrenMap[category.id] || [])
+      .filter(c => c.published !== false)
+      .map(c => c.name);
+    if (children.length) {
+      groups.push({ name: category.name, slug: category.slug || slugify(category.name), children });
+    }
+  }
+  // No level-2 categories yet: all level-1 categories render flat under
+  // "More categories" via the Header's standalone list.
+  return { groups };
 }
 
 export function childrenForGroup(config: CategoryGroupsConfig, nameOrSlug: string): string[] {

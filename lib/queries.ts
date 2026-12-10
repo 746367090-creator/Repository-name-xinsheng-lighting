@@ -14,6 +14,18 @@ export async function getCategories(includeDrafts=false) {
   return data as ProductCategory[];
 }
 
+// Level-1 categories with their level-2 children, for admin product category dropdowns.
+export async function getCategoryTree(includeDrafts = true): Promise<{ id: string; name: string; children: string[] }[]> {
+  const rows = await getCategories(includeDrafts);
+  const { getCategoryChildren } = await import("./category-groups");
+  const childrenMap = await getCategoryChildren();
+  return rows.map(row => ({
+    id: row.id,
+    name: row.name,
+    children: (childrenMap[row.id] || []).filter(c => c.published !== false).map(c => c.name),
+  }));
+}
+
 export async function getProducts(options?: { featured?: boolean; category?: string; includeDrafts?: boolean }) {
   const supabase = createClient(); if (!supabase) return fallbackProducts;
   let query = supabase.from("products").select("*").order("sort_order").order("created_at", { ascending:false });

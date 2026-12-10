@@ -1172,3 +1172,12 @@
 .category-group-row{border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px;background:#fffdfa}
 .category-group-row textarea{min-height:110px}
 .category-group-row .danger{margin-top:12px}
+.l2-parent summary span{font-weight:600;color:var(--orange)}
+.l2-rows{display:grid;gap:12px;margin:20px 0 14px}
+.l2-row{border:1px dashed var(--line);border-radius:12px;padding:16px;background:#fffaf4}
+.l2-row .admin-form-grid{margin-bottom:12px}
+.l2-row .danger{width:auto;min-width:130px}
+.l2-form{margin-top:26px;padding-top:24px;border-top:1px solid var(--line)}
+.l2-intro{margin:0;color:#8e8175;font-size:14px}
+.l2-actions{flex-wrap:wrap}
+.l2-actions .btn-secondary{width:auto;min-width:150px}

@@ -11,7 +11,7 @@ export default function Header({ categories, groups = [] }: { categories: string
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
   const pathname = usePathname();
-  const groupedNames = new Set(groups.flatMap(g => g.children));
+  const groupedNames = new Set(groups.flatMap(g => [g.name, ...g.children]));
   const standalone = categories.filter(name => !groupedNames.has(name) && !isMenuHidden(name));
   const categoryHref = (name: string) => `/products?category=${encodeURIComponent(name)}`;
   return <header className="site-header"><div className="container header-inner">
