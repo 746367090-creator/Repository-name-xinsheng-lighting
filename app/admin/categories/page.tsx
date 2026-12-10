@@ -14,7 +14,7 @@ export default async function CategoriesAdmin(){
             <label>Group Name<input name={`group_name_${index}`} defaultValue={g.name} required placeholder="e.g. Decorative LED Night Lights"/></label>
             <label>URL Slug<input name={`group_slug_${index}`} defaultValue={g.slug} placeholder="auto-created-from-name"/></label>
           </div>
-          <label>Children (one category name per line)<textarea name={`group_children_${index}`} rows={5} defaultValue={g.children.join("\n")} placeholder={"Decorative LED Night Lights\nGalaxy Starry Sky Projector Lights\nOutdoor Lights\nCustom LED Lighting OEM/ODM"}/></label>
+          <label>Children (one category name per line)<textarea name={`group_children_${index}`} rows={5} defaultValue={g.children.join("\n")} placeholder={"Decorative LED Night Lights\nOutdoor Lights\nCustom LED Lighting OEM/ODM"}/></label>
           <button type="button" className="danger" data-remove-row>Remove group</button>
         </div>)}
       </div>
