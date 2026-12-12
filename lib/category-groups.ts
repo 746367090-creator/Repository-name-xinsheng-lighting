@@ -49,7 +49,23 @@ export async function getCategoryGroups(): Promise<CategoryGroupsConfig> {
   return { groups };
 }
 
-export function childrenForGroup(config: CategoryGroupsConfig, nameOrSlug: string): string[] {
-  const group = config.groups.find(group => group.name === nameOrSlug || group.slug === nameOrSlug);
+// Resolve a group's level-2 children by exact level-1 NAME only.
+// Links always pass the category name (see Header.categoryHref), so matching on
+// slug too can wrongly resolve a level-2 category whose name happens to equal a
+// (possibly stale/mistyped) level-1 slug. That made such products disappear.
+export function childrenForGroup(config: CategoryGroupsConfig, name: string): string[] {
+  const group = config.groups.find(group => group.name === name);
   return group ? group.children : [];
+}
+
+// Ordered level-1 categories with their published level-2 children for the
+// front-end mega menu. Order follows the admin sort_order from getCategories().
+export async function getCategoryMenuTree(): Promise<{ name: string; children: string[] }[]> {
+  const [categoryRows, childrenMap] = await Promise.all([getCategories(true), getCategoryChildren()]);
+  return categoryRows
+    .filter(row => row.published !== false && !isMenuHidden(row.name))
+    .map(row => ({
+      name: row.name,
+      children: (childrenMap[row.id] || []).filter(c => c.published !== false).map(c => c.name),
+    }));
 }

@@ -7,13 +7,20 @@ import LanguageSwitcher from "./LanguageSwitcher";
 const links = [["/", "Home"], ["/oem-odm", "OEM / ODM"], ["/factory", "Factory"], ["/applications", "Applications"], ["/search", "Product Search"], ["/about", "About Us"], ["/resources", "Resources"]];
 import type { CategoryGroup } from "@/lib/category-groups-shared";
 import { isMenuHidden } from "@/lib/category-groups-shared";
-export default function Header({ categories, groups = [] }: { categories: string[]; groups?: CategoryGroup[] }) {
+export type MenuTreeItem = { name: string; children: string[] };
+export default function Header({ categories, groups = [], menuTree = [] }: { categories: string[]; groups?: CategoryGroup[]; menuTree?: MenuTreeItem[] }) {
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
   const pathname = usePathname();
-  const groupedNames = new Set(groups.flatMap(g => [g.name, ...g.children]));
-  const standalone = categories.filter(name => !groupedNames.has(name) && !isMenuHidden(name));
   const categoryHref = (name: string) => `/products?category=${encodeURIComponent(name)}`;
+  // Ordered level-1 categories come from menuTree (admin sort_order). Fall back
+  // to the legacy categories list if menuTree is unavailable.
+  const tree: MenuTreeItem[] = menuTree.length
+    ? menuTree
+    : categories.filter(name => !isMenuHidden(name)).map(name => ({
+        name,
+        children: (groups.find(group => group.name === name)?.children) || [],
+      }));
   return <header className="site-header"><div className="container header-inner">
     <Link href="/" className="logo brand-image-link"><img src="/xinshern-logo.jpg" alt="XINSHERN Lighting"/></Link>
     <nav className="desktop-nav" aria-label="Main navigation">
@@ -27,22 +34,18 @@ export default function Header({ categories, groups = [] }: { categories: string
               <span className="mega-feature-sub">Explore the full lighting collection</span>
             </Link>
           </div>
-          <div className="mega-columns">
-            {groups.length > 0 && <div className="mega-column mega-column-groups">
-              <span className="mega-column-label">Featured collections</span>
-              {groups.map(group => <div className="mega-group" key={group.slug}>
-                <Link className="mega-group-title" href={categoryHref(group.name)}>{group.name}<ArrowRight size={14} aria-hidden="true"/></Link>
-                <div className="mega-group-children">
-                  {group.children.map(child => <Link key={child} href={categoryHref(child)}>{child}</Link>)}
+          <div className="products-mega-body">
+            <span className="mega-column-label">Featured collections</span>
+            <nav className="pm-level1" aria-label="Product categories">
+              {tree.map(item => (
+                <div className={`pm-item${item.children.length ? " pm-has-children" : ""}`} key={item.name}>
+                  <Link className="pm-level1-link" href={categoryHref(item.name)}>{item.name}</Link>
+                  {item.children.length > 0 && <div className="pm-level2">
+                    {item.children.map(child => <Link key={child} href={categoryHref(child)}>{child}</Link>)}
+                  </div>}
                 </div>
-              </div>)}
-            </div>}
-            {standalone.length > 0 && <div className="mega-column mega-column-others">
-              <span className="mega-column-label">More categories</span>
-              <div className="mega-link-grid">
-                {standalone.map(category => <Link key={category} href={categoryHref(category)}>{category}<ArrowRight size={13} aria-hidden="true"/></Link>)}
-              </div>
-            </div>}
+              ))}
+            </nav>
           </div>
         </div>
       </div>
@@ -75,15 +78,18 @@ export default function Header({ categories, groups = [] }: { categories: string
         <Link href={href} onClick={() => setOpen(false)}>{label}</Link>
         <span className="mobile-section-label">All Products</span>
         <Link className="mobile-all-link" href="/products" onClick={() => setOpen(false)}>Browse the full collection <ArrowRight size={13} aria-hidden="true"/></Link>
-        {groups.map(group => <div className="mobile-mega-group" key={group.slug}>
-          <button type="button" className="mobile-group-toggle" aria-expanded={expanded === group.slug} onClick={() => setExpanded(expanded === group.slug ? null : group.slug)}>{group.name} <span>{expanded === group.slug ? "−" : "+"}</span></button>
-          {expanded === group.slug && <div className="mobile-group-children">
-            <Link href={categoryHref(group.name)} onClick={() => setOpen(false)}>All {group.name}</Link>
-            {group.children.map(child => <Link key={child} href={categoryHref(child)} onClick={() => setOpen(false)}>{child}</Link>)}
-          </div>}
-        </div>)}
-        {standalone.length > 0 && <span className="mobile-section-label">More categories</span>}
-        {standalone.map(category => <Link key={category} href={categoryHref(category)} onClick={() => setOpen(false)}>{category}</Link>)}
+        <span className="mobile-section-label">Featured collections</span>
+        {tree.map(item => item.children.length ? (
+          <div className="mobile-mega-group" key={item.name}>
+            <button type="button" className="mobile-group-toggle" aria-expanded={expanded === item.name} onClick={() => setExpanded(expanded === item.name ? null : item.name)}>{item.name} <span>{expanded === item.name ? "−" : "+"}</span></button>
+            {expanded === item.name && <div className="mobile-group-children">
+              <Link href={categoryHref(item.name)} onClick={() => setOpen(false)}>All {item.name}</Link>
+              {item.children.map(child => <Link key={child} href={categoryHref(child)} onClick={() => setOpen(false)}>{child}</Link>)}
+            </div>}
+          </div>
+        ) : (
+          <Link className="mobile-solo-link" key={item.name} href={categoryHref(item.name)} onClick={() => setOpen(false)}>{item.name}</Link>
+        ))}
       </div>
     ) : <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>)}</nav></header>;
 }

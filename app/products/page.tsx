@@ -5,10 +5,20 @@ import { getCategoryGroups, childrenForGroup } from "@/lib/category-groups";
 import { isMenuHidden } from "@/lib/category-groups-shared";
 export const metadata={title:"All Products",description:"Search and browse all Xinshern lighting products by category."};
 export default async function Products({searchParams}:{searchParams:{category?:string}}){const[all,categoryRows,page,catalog,groupConfig]=await Promise.all([getProducts(),getCategories(),getPage("products"),getGallery("catalog"),getCategoryGroups()]);
-const latestCatalog=catalog[0];const selected=searchParams.category,groupChildren=selected?childrenForGroup(groupConfig,selected):[],selectedSet=groupChildren.length?new Set([selected,...groupChildren]):null;
+const latestCatalog=catalog[0];const selected=searchParams.category||"";
+// Prefer an exact category match: if any product actually uses this name as its
+// category, show exactly those products. Only fall back to expanding a level-1
+// group when no product uses the name directly. This prevents a level-2 name
+// that collides with a (stale) level-1 slug from expanding the wrong group and
+// hiding its products.
+const exactMatch=selected?all.some(product=>product.category===selected):false;
+const groupChildren=selected&&!exactMatch?childrenForGroup(groupConfig,selected):[];
+const selectedSet=groupChildren.length?new Set([selected,...groupChildren]):null;
 const productsInScope=selectedSet?all.filter(product=>selectedSet.has(product.category)):all;
+const browserCategory=selectedSet?undefined:(selected||undefined);
 const productCategories=[...new Set(all.map(product=>product.category))],l2Names=groupConfig.groups.flatMap(group=>group.children),categories=[...categoryRows.map(category=>category.name),...l2Names,...productCategories.filter(name=>!categoryRows.some(category=>category.name===name))].filter((name,index,arr)=>!isMenuHidden(name)&&arr.indexOf(name)===index),sections=Array.isArray(page?.content?.sections)?page.content.sections as any[]:[];
-const title=selectedSet?`${selected} — ${groupChildren.length} sub-categories`:selected||page?.heading||"All Products";return <section className="section"><div className="container"><SectionHead kicker={page?.eyebrow||"Product Center"} title={title} description={page?.body||"Browse our complete product range, organized by lighting category."}/>
+const title=selectedSet?`${selected} — ${groupChildren.length} sub-categories`:selected||page?.heading||"All Products";
+return <section className="section"><div className="container"><SectionHead kicker={page?.eyebrow||"Product Center"} title={title} description={page?.body||"Browse our complete product range, organized by lighting category."}/>
 
 {String(latestCatalog?.media_url || "") &&
 <a
@@ -20,4 +30,4 @@ const title=selectedSet?`${selected} — ${groupChildren.length} sub-categories`
 >
   Download Product Catalog
 </a>
-}<AllProductsBrowser products={productsInScope} categories={categories} selectedCategory={selectedSet?undefined:selected} searchPlaceholder={String(sections[0]?.title||"Search by product name, model or category")} searchHelp={String(sections[0]?.body||"Search all products")} emptyMessage={String(sections[1]?.title||"No matching products found.")} countLabel={String(sections[1]?.body||"products")}/></div></section>}
+}<AllProductsBrowser products={productsInScope} categories={categories} selectedCategory={browserCategory} searchPlaceholder={String(sections[0]?.title||"Search by product name, model or category")} searchHelp={String(sections[0]?.body||"Search all products")} emptyMessage={String(sections[1]?.title||"No matching products found.")} countLabel={String(sections[1]?.body||"products")}/></div></section>}
