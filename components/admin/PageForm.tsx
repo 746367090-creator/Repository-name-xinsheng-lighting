@@ -301,7 +301,7 @@ defaultValue={String(content[`home_factory_body_${i+1}`] || body)}
         <label>No Results Message<input name="section_title_2" defaultValue={String(sections[1]?.title || "No matching products found.")}/></label>
         <label>Product Count Label<input name="section_body_2" defaultValue={String(sections[1]?.body || "products")}/></label>
       </div>
-      <label className="full">Category Title Suffix / 类目标题后缀<input name="subcategory_suffix" defaultValue={String(content.subcategory_suffix ?? "— {count} sub-categories")} placeholder="— {count} sub-categories"/><small style={{display:"block",marginTop:6,color:"#9d8d7e",fontSize:12,fontWeight:400,lineHeight:1.5}}>显示在类目标题后面。{"{count}"} 会自动替换为二级类目数量；留空则不显示这段后缀。</small></label>
+      <label className="full">Category Title Suffix / 类目标题后缀<input name="subcategory_suffix" defaultValue={String(content.subcategory_suffix ?? "")} placeholder="留空则不显示后缀，例如：{count} 个子类目"/><small style={{display:"block",marginTop:6,color:"#9d8d7e",fontSize:12,fontWeight:400,lineHeight:1.5}}>显示在类目标题后面。{"{count}"} 会自动替换为二级类目数量；默认留空，所有类目标题只显示类目名。</small></label>
     </>}
 
     {page.slug === "contact" && <>
