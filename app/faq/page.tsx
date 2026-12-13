@@ -1,3 +1,4 @@
+export const revalidate = 3600;
 import FAQAccordion from "@/components/FAQAccordion";
 import SectionHead from "@/components/SectionHead";
 import { getContentEntries, getPage } from "@/lib/queries";

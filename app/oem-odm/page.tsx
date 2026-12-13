@@ -1,3 +1,4 @@
+export const revalidate = 3600;
 import { Suspense } from "react";
 import { getPage, getGallery } from "@/lib/queries";
 import RichContent from "@/components/RichContent";

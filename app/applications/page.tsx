@@ -1,3 +1,4 @@
+export const revalidate = 3600;
 import Link from "next/link";
 import { getContentEntries, getGallery, getPage } from "@/lib/queries";
 import ContentGrid from "@/components/ContentGrid";

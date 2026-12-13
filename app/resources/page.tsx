@@ -1,3 +1,4 @@
+export const revalidate = 3600;
 import Link from "next/link";
 import SectionHead from "@/components/SectionHead";
 import ContentGrid from "@/components/ContentGrid";

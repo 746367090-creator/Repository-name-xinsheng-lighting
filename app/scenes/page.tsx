@@ -1,3 +1,4 @@
+export const revalidate = 3600;
 import SectionHead from "@/components/SectionHead";
 import SmartVideo from "@/components/SmartVideo";
 import { getGallery, getPage } from "@/lib/queries";

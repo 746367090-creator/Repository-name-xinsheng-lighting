@@ -1,3 +1,4 @@
+export const revalidate = 3600;
 import { getGallery, getPage } from "@/lib/queries";
 import SectionHead from "@/components/SectionHead";
 import GalleryCarousel from "@/components/GalleryCarousel";

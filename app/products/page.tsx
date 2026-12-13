@@ -1,3 +1,4 @@
+export const revalidate = 3600;
 import SectionHead from "@/components/SectionHead";
 import AllProductsBrowser from "@/components/AllProductsBrowser";
 import { getCategories, getPage, getProducts, getGallery } from "@/lib/queries";
