@@ -17,7 +17,7 @@ const selectedSet=groupChildren.length?new Set([selected,...groupChildren]):null
 const productsInScope=selectedSet?all.filter(product=>selectedSet.has(product.category)):all;
 const browserCategory=selectedSet?undefined:(selected||undefined);
 const productCategories=[...new Set(all.map(product=>product.category))],l2Names=groupConfig.groups.flatMap(group=>group.children),categories=[...categoryRows.map(category=>category.name),...l2Names,...productCategories.filter(name=>!categoryRows.some(category=>category.name===name))].filter((name,index,arr)=>!isMenuHidden(name)&&arr.indexOf(name)===index),sections=Array.isArray(page?.content?.sections)?page.content.sections as any[]:[];
-const title=selectedSet?`${selected} — ${groupChildren.length} sub-categories`:selected||page?.heading||"All Products";
+const suffixTemplate=String(page?.content?.subcategory_suffix ?? "— {count} sub-categories");const suffix=suffixTemplate.replace(/\{count\}/g,String(groupChildren.length)).trim();const title=selectedSet?`${selected}${suffix?` ${suffix}`:""}`:selected||page?.heading||"All Products";
 return <section className="section"><div className="container"><SectionHead kicker={page?.eyebrow||"Product Center"} title={title} description={page?.body||"Browse our complete product range, organized by lighting category."}/>
 
 {String(latestCatalog?.media_url || "") &&
