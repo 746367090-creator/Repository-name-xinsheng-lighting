@@ -5,7 +5,7 @@ import AllProductsBrowser from "@/components/AllProductsBrowser";
 import { getCategories, getPage, getProducts, getGallery } from "@/lib/queries";
 import { getCategoryGroups, childrenForGroup } from "@/lib/category-groups";
 import { isMenuHidden } from "@/lib/category-groups-shared";
-export const metadata={title:"All Products",description:"Search and browse all Xinshern lighting products by category."};
+export async function generateMetadata(){const page=await getPage("products");const c=(page?.content||{}) as Record<string,unknown>;const title=String(c.page_seo_title||"All LED Lighting Products | XINSHERN");const description=String(c.page_seo_description||"Browse XINSHERN decorative LED lighting products by category. Wholesale and OEM/ODM available.");const keywords=String(c.page_seo_keywords||"").split(",").map(x=>x.trim()).filter(Boolean);return{title:{absolute:title},description,keywords,alternates:{canonical:"/products"},openGraph:{title,description,url:"/products",type:"website"}};}
 export default async function Products({searchParams}:{searchParams:{category?:string}}){const[all,categoryRows,page,catalog,groupConfig]=await Promise.all([getProducts(),getCategories(),getPage("products"),getGallery("catalog"),getCategoryGroups()]);
 const latestCatalog=catalog[0];const selected=searchParams.category||"";
 // Prefer an exact category match: if any product actually uses this name as its
