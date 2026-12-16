@@ -33,7 +33,9 @@ export async function getCategoryChildren(): Promise<CategoryChildrenMap> {
 // level-2 children becomes a group; level-1 categories with no children remain
 // standalone and are rendered under "More categories" by the Header.
 export async function getCategoryGroups(): Promise<CategoryGroupsConfig> {
-  const [categoryRows, childrenMap] = await Promise.all([getCategories(true), getCategoryChildren()]);
+  // Public menu data must use the cookie-free client, otherwise cookies()
+  // makes the root layout dynamic and disables ISR for every page.
+  const [categoryRows, childrenMap] = await Promise.all([getCategories(), getCategoryChildren()]);
   const groups: CategoryGroup[] = [];
   for (const category of categoryRows) {
     if (isMenuHidden(category.name) || category.published === false) continue;
@@ -61,7 +63,8 @@ export function childrenForGroup(config: CategoryGroupsConfig, name: string): st
 // Ordered level-1 categories with their published level-2 children for the
 // front-end mega menu. Order follows the admin sort_order from getCategories().
 export async function getCategoryMenuTree(): Promise<{ name: string; children: string[] }[]> {
-  const [categoryRows, childrenMap] = await Promise.all([getCategories(true), getCategoryChildren()]);
+  // Keep public pages static/ISR-cacheable by avoiding the cookie-based client.
+  const [categoryRows, childrenMap] = await Promise.all([getCategories(), getCategoryChildren()]);
   return categoryRows
     .filter(row => row.published !== false && !isMenuHidden(row.name))
     .map(row => ({
