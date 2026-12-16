@@ -1179,3 +1179,6 @@
 .l2-intro{margin:0;color:#8e8175;font-size:14px}
 .l2-actions{flex-wrap:wrap}
 .l2-actions .btn-secondary{width:auto;min-width:150px}
+.breadcrumb-row{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin-bottom:18px;font-size:13px;color:var(--muted)}
+.breadcrumb-row a{margin:0}
+.oem-related-link{margin:14px 0 0}

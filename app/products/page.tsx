@@ -1,4 +1,5 @@
 export const revalidate = 3600;
+import Link from "next/link";
 import SectionHead from "@/components/SectionHead";
 import AllProductsBrowser from "@/components/AllProductsBrowser";
 import { getCategories, getPage, getProducts, getGallery } from "@/lib/queries";
@@ -31,4 +32,4 @@ return <section className="section"><div className="container"><SectionHead kick
 >
   Download Product Catalog
 </a>
-}<AllProductsBrowser products={productsInScope} categories={categories} selectedCategory={browserCategory} searchPlaceholder={String(sections[0]?.title||"Search by product name, model or category")} searchHelp={String(sections[0]?.body||"Search all products")} emptyMessage={String(sections[1]?.title||"No matching products found.")} countLabel={String(sections[1]?.body||"products")}/></div></section>}
+}<AllProductsBrowser products={productsInScope} categories={categories} selectedCategory={browserCategory} searchPlaceholder={String(sections[0]?.title||"Search by product name, model or category")} searchHelp={String(sections[0]?.body||"Search all products")} emptyMessage={String(sections[1]?.title||"No matching products found.")} countLabel={String(sections[1]?.body||"products")}/><div className="home-section-actions"><Link href="/red-light-therapy-oem" className="text-link">Looking for a private-label therapy device? Explore red light therapy OEM →</Link></div></div></section>}

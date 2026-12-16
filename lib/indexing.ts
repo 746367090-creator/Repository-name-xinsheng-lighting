@@ -14,13 +14,14 @@ export async function getIndexableUrls() {
     getContentEntries()
   ]);
   const paths = [
-    "", "/about", "/oem-odm", "/applications", "/products", "/solutions",
+    "", "/about", "/oem-odm", "/red-light-therapy-oem", "/applications", "/products", "/solutions",
     "/factory", "/faq", "/scenes", "/resources", "/news", "/contact",
     ...products.map(item => `/products/${encodeURIComponent(item.slug)}`),
     ...news.map(item => `/news/${encodeURIComponent(item.slug)}`),
-    ...content.map(item => item.type === "case"
-      ? `/applications/cases/${encodeURIComponent(item.slug)}`
-      : `/${item.type === "solution" ? "solutions" : "resources"}/${encodeURIComponent(item.slug)}`)
+    ...content.filter(item => item.type === "case")
+      .map(item => `/applications/cases/${encodeURIComponent(item.slug)}`),
+    ...content.filter(item => item.type !== "case")
+      .map(item => `/${item.type === "solution" ? "solutions" : "resources"}/${encodeURIComponent(item.slug)}`)
   ];
   return [...new Set(paths.map(path => `${base}${path}`))];
 }

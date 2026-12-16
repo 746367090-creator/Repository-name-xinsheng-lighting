@@ -1,5 +1,6 @@
 export const revalidate = 3600;
 import { Suspense } from "react";
+import Link from "next/link";
 import { getPage, getGallery } from "@/lib/queries";
 import RichContent from "@/components/RichContent";
 import FAQAccordion from "@/components/FAQAccordion";
@@ -33,6 +34,7 @@ export default async function OEM() {
   return <><section className="section"><div className="container oem-editorial">
     {hero ? <img src={hero} alt={images[0]?.alt || "XINSHERN lighting development and manufacturing"} className="oem-hero-image"/> : <div className="oem-image-placeholder">Product development · Manufacturing · Customization</div>}
     <div className="kicker">{page?.eyebrow || "OEM & ODM Services"}</div><h1>{heading}</h1><p className="oem-intro">{page?.body || "From concept to mass production, XINSHERN helps brands, importers and retailers develop customized lighting products with tailored designs, packaging and manufacturing support."}</p>
+    <p className="oem-related-link"><Link href="/red-light-therapy-oem" className="text-link">See our red light therapy OEM program →</Link></p>
     <div className="tags oem-tags">{tags.map(tag=><span className="tag" key={tag}>{tag}</span>)}</div>
     <div className="oem-workflows-placement">
       <OEMWorkflow content={content as Record<string, unknown>}/>
