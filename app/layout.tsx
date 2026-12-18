@@ -13,7 +13,9 @@ export async function generateMetadata():Promise<Metadata>{const row=await getSe
 export default async function RootLayout({children}:{children:React.ReactNode}){
   const [categoryRows,entity,groupConfig,menuTree]=await Promise.all([getCategories(),getSetting("company_entity"),getCategoryGroups(),getCategoryMenuTree()]);
   const categories=categoryRows.map(category=>category.name),groups:CategoryGroup[]=groupConfig.groups,e:any=entity?.value||{};
-  const organization={"@context":"https://schema.org","@type":"Organization",name:e.name||"Shenzhen Xinshern Technology Co., Ltd.",alternateName:e.brand||"XINSHERN",url:process.env.NEXT_PUBLIC_SITE_URL||"https://www.szxinshengtech.com",address:{"@type":"PostalAddress",addressLocality:"Shenzhen",addressCountry:"CN"},description:e.products||"OEM and ODM LED lighting manufacturer."};
+  const socialProfiles=String(e.social_profiles||"").split(/[\n,]+/).map((s:string)=>s.trim()).filter((s:string)=>/^https?:\/\//i.test(s));
+  const organization:Record<string,unknown>={"@context":"https://schema.org","@type":"Organization",name:e.name||"Shenzhen Xinshern Technology Co., Ltd.",alternateName:e.brand||"XINSHERN",url:process.env.NEXT_PUBLIC_SITE_URL||"https://www.szxinshengtech.com",address:{"@type":"PostalAddress",addressLocality:"Shenzhen",addressCountry:"CN"},description:e.products||"OEM and ODM LED lighting manufacturer."};
+  if(socialProfiles.length)organization.sameAs=socialProfiles;
   return <html lang="en"><body><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(organization)}}/><SiteChrome categories={categories} groups={groups} menuTree={menuTree}>{children}</SiteChrome>
 <WhatsAppButton /></body></html>;
 }
