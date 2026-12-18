@@ -5,6 +5,7 @@ import FAQAccordion from "@/components/FAQAccordion";
 import RichContent from "@/components/RichContent";
 import { getContentEntry } from "@/lib/queries";
 import { siteOrigin } from "@/lib/indexing";
+import { clustersFor } from "@/lib/content-clusters";
 
 function pathFor(entry: { type: string; slug: string }) {
   return `/${entry.type === "solution" ? "solutions" : "resources"}/${entry.slug}`;
@@ -28,6 +29,7 @@ export default async function Detail({ params }: { params: { slug: string } }) {
   const base = siteOrigin();
   const path = pathFor(entry);
   const url = `${base}${path}`;
+  const clusters = clustersFor(path);
   const graph: Record<string, unknown>[] = [
     {
       "@type": "Article",
@@ -73,6 +75,15 @@ export default async function Detail({ params }: { params: { slug: string } }) {
         <h1>{entry.title}</h1>
         <p className="lead">{entry.excerpt}</p>
         <RichContent html={entry.content} />
+        {clusters.map((cluster) => (
+          <aside className="topic-cluster" key={cluster.id}>
+            <div className="kicker">Explore this topic</div>
+            <h2>{cluster.hub.label}</h2>
+            <ul className="topic-cluster-links">
+              {cluster.links.map((link) => <li key={link.href}><Link href={link.href}>{link.label} →</Link></li>)}
+            </ul>
+          </aside>
+        ))}
         {entry.faqs?.length ? <><h2>FAQ</h2><FAQAccordion items={entry.faqs} /></> : null}
         <Link className="btn-primary" href="/contact">Request a Quote</Link>
       </div>

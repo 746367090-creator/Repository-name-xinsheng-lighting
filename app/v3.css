@@ -1182,3 +1182,9 @@
 .breadcrumb-row{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin-bottom:18px;font-size:13px;color:var(--muted)}
 .breadcrumb-row a{margin:0}
 .oem-related-link{margin:14px 0 0}
+.topic-cluster{margin:34px 0;padding:22px 24px;border:1px solid var(--line);border-radius:14px;background:#fffdfa}
+.topic-cluster h2{margin:6px 0 14px;font-size:20px;line-height:1.35}
+.topic-cluster-links{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.topic-cluster-links li{margin:0;padding:0}
+.topic-cluster-links a{color:var(--orange);font-size:14.5px;text-decoration:none;border:0;padding:0;background:none}
+.topic-cluster-links a:hover{text-decoration:underline}

@@ -5,6 +5,7 @@ import MediaGallery from "@/components/MediaGallery";
 import ProductCard from "@/components/ProductCard";
 import FAQAccordion from "@/components/FAQAccordion";
 import { getProduct, getProducts } from "@/lib/queries";
+import { productGuide } from "@/lib/content-clusters";
 
 const GUIDE_BY_PRODUCT:Record<string,{href:string;label:string}>={
   "10000-lux-sad-light-therapy-lamp-uv-free-full-spectrum-daylight-lamp-for-mood-sleep":{href:"/resources/sad-light-therapy-lamp-buying-guide",label:"SAD lamp buying guide →"},
@@ -18,7 +19,7 @@ export async function generateMetadata({params}:{params:{slug:string}}){const p=
 
 export default async function ProductPage({params}:{params:{slug:string}}){
   const product=await getProduct(params.slug);if(!product)notFound();
-  const guide=GUIDE_BY_PRODUCT[product.slug];
+  const guide=GUIDE_BY_PRODUCT[product.slug]||productGuide(product.slug,product.category,product.name);
   const related=(await getProducts({category:product.category})).filter(item=>item.id!==product.id).slice(0,3);
   const base=process.env.NEXT_PUBLIC_SITE_URL||"https://www.szxinshengtech.com";
   const productUrl=`${base}/products/${product.slug}`;
