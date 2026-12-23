@@ -1,8 +1,8 @@
 import { getSetting, getCategories } from "./queries";
-import { isMenuHidden } from "./category-groups-shared";
+import { isMenuHidden, childrenForGroup } from "./category-groups-shared";
 import type { CategoryGroup, CategoryGroupsConfig, CategoryChildrenMap, L2Category } from "./category-groups-shared";
 export type { CategoryGroup, CategoryGroupsConfig, L2Category, CategoryChildrenMap } from "./category-groups-shared";
-export { isMenuHidden, HIDDEN_MENU_CATEGORIES } from "./category-groups-shared";
+export { isMenuHidden, childrenForGroup, HIDDEN_MENU_CATEGORIES } from "./category-groups-shared";
 
 function slugify(name: string): string {
   return name.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -49,15 +49,6 @@ export async function getCategoryGroups(): Promise<CategoryGroupsConfig> {
   // No level-2 categories yet: all level-1 categories render flat under
   // "More categories" via the Header's standalone list.
   return { groups };
-}
-
-// Resolve a group's level-2 children by exact level-1 NAME only.
-// Links always pass the category name (see Header.categoryHref), so matching on
-// slug too can wrongly resolve a level-2 category whose name happens to equal a
-// (possibly stale/mistyped) level-1 slug. That made such products disappear.
-export function childrenForGroup(config: CategoryGroupsConfig, name: string): string[] {
-  const group = config.groups.find(group => group.name === name);
-  return group ? group.children : [];
 }
 
 // Ordered level-1 categories with their published level-2 children for the
