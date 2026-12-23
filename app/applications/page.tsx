@@ -6,10 +6,12 @@ import SmartVideo from "@/components/SmartVideo";
 import SectionHead from "@/components/SectionHead";
 import ProjectCTA from "@/components/ProjectCTA";
 import sanitizeHtml from "sanitize-html";
+import { seoTitle } from "@/lib/seo-meta";
 
 export const metadata = {
-  title:"Lighting Applications & OEM/ODM Solutions",
-  description:"Explore LED lighting applications, project cases, OEM/ODM solutions and customization services from XINSHERN."
+  title: seoTitle("Lighting Applications & OEM/ODM Solutions", 40),
+  description: "Explore LED lighting application scenarios, project cases and OEM/ODM customization for retail, hospitality, outdoor and residential markets.",
+  alternates: { canonical: "/applications" }
 };
 
 const categories = [
@@ -58,6 +60,7 @@ export default async function Applications({
 
         <div className="application-page-head">
           <SectionHead
+            as="h1"
             kicker={page?.eyebrow || "Applications & OEM/ODM Solutions"}
             title={page?.heading || "Lighting Applications & Solutions"}
             description={applicationSummary}

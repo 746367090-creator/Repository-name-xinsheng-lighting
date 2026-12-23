@@ -6,6 +6,7 @@ import FAQAccordion from "@/components/FAQAccordion";
 import RichContent from "@/components/RichContent";
 import { getContentEntry, getProduct } from "@/lib/queries";
 import { siteOrigin } from "@/lib/indexing";
+import { seoBrandedTitle, seoDescription } from "@/lib/seo-meta";
 
 const SLUG = "red-light-therapy-oem";
 const PRODUCT_SLUG = "red-light-therapy-panel-660nm-850nm-led-red-light-panel-for-skin-body-care";
@@ -14,14 +15,16 @@ export async function generateMetadata() {
   const entry = await getContentEntry(SLUG);
   if (!entry) return { title: "Red Light Therapy OEM" };
   const canonical = `/${SLUG}`;
-  const image = entry.cover_url ? [entry.cover_url] : [];
+  const image = [entry.cover_url || "/og-image.jpg"];
+  const title = seoBrandedTitle(entry.seo?.title || entry.title);
+  const description = seoDescription(entry.seo?.description || entry.excerpt);
   return {
-    title: entry.seo?.title || entry.title,
-    description: entry.seo?.description || entry.excerpt,
+    title: { absolute: title },
+    description,
     keywords: entry.seo?.keywords?.split(",").map((item: string) => item.trim()).filter(Boolean),
     alternates: { canonical },
-    openGraph: { title: entry.seo?.title || entry.title, description: entry.seo?.description || entry.excerpt, url: canonical, images: image },
-    twitter: { card: "summary_large_image", title: entry.seo?.title || entry.title, description: entry.seo?.description || entry.excerpt, images: image },
+    openGraph: { title, description, url: canonical, images: image },
+    twitter: { card: "summary_large_image", title, description, images: image },
   };
 }
 

@@ -9,11 +9,20 @@ export async function generateStaticParams() {
 }
 import RichContent from "@/components/RichContent";
 import FAQAccordion from "@/components/FAQAccordion";
+import { seoDescription, seoTitle } from "@/lib/seo-meta";
 
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   const entry = await getContentEntry(params.slug);
   if (!entry || entry.type !== "case") return { title: "Case not found" };
-  return { title: entry.seo?.title || entry.title, description: entry.seo?.description || entry.excerpt, alternates: { canonical: `/applications/cases/${entry.slug}` } };
+  const canonical = `/applications/cases/${entry.slug}`;
+  const title = seoTitle(entry.seo?.title || entry.title, 40);
+  const description = seoDescription(entry.seo?.description || entry.excerpt);
+  return {
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: { title, description, url: canonical, images: [entry.cover_url || "/og-image.jpg"] },
+  };
 }
 
 export default async function CaseDetail({ params }: { params: { slug: string } }) {

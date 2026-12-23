@@ -5,11 +5,12 @@ import { getCategories, getPage, getProducts, getGallery } from "@/lib/queries";
 import { getCategoryGroups } from "@/lib/category-groups";
 import { isMenuHidden } from "@/lib/category-groups-shared";
 import { sanitizeRichText } from "@/lib/sanitize";
+import { seoBrandedTitle, seoDescription } from "@/lib/seo-meta";
 
 export const dynamic = "force-static";
 export const revalidate = 120;
 
-export async function generateMetadata(){const page=await getPage("products");const c=(page?.content||{}) as Record<string,unknown>;const title=String(c.page_seo_title||"All LED Lighting Products | XINSHERN");const description=String(c.page_seo_description||"Browse XINSHERN decorative LED lighting products by category. Wholesale and OEM/ODM available.");const keywords=String(c.page_seo_keywords||"").split(",").map(x=>x.trim()).filter(Boolean);return{title:{absolute:title},description,keywords,alternates:{canonical:"/products"},openGraph:{title,description,url:"/products",type:"website"}};}
+export async function generateMetadata(){const page=await getPage("products");const c=(page?.content||{}) as Record<string,unknown>;const title=seoBrandedTitle(String(c.page_seo_title||"All LED Lighting Products"));const description=seoDescription(String(c.page_seo_description||"Browse XINSHERN decorative LED lighting products by category. Wholesale and OEM/ODM available."));const keywords=String(c.page_seo_keywords||"").split(",").map(x=>x.trim()).filter(Boolean);return{title:{absolute:title},description,keywords,alternates:{canonical:"/products"},openGraph:{title,description,url:"/products",type:"website",images:["/og-image.jpg"]}};}
 
 export default async function Products(){
   const [all, categoryRows, page, catalog, groupConfig] = await Promise.all([

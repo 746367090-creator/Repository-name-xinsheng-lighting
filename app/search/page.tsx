@@ -8,7 +8,8 @@ import {getProducts} from "@/lib/queries";
 export const metadata:Metadata={
   title:"Decorative LED Lighting Product Search",
   description:"Search XINSHERN decorative LED lighting products by product name, model, category, application and specification.",
-  alternates:{canonical:"/search"}
+  alternates:{canonical:"/search"},
+  robots:{index:false,follow:true}
 };
 
 function searchable(product:any){
@@ -21,7 +22,7 @@ export default async function ProductSearch({searchParams}:{searchParams:{q?:str
   const terms=query.toLowerCase().split(/\s+/).filter(Boolean);
   const results=query?products.filter(product=>{const text=searchable(product);return terms.every(term=>text.includes(term))}):products.slice(0,12);
   return <main className="section product-search-page"><div className="container">
-    <SectionHead kicker="XINSHERN Product Finder" title="Decorative LED Lighting Product Search" description="Search by product name, model, category, lighting effect, application or specification. If you cannot find an exact match, send us your requirements for an OEM/ODM recommendation."/>
+    <SectionHead as="h1" kicker="XINSHERN Product Finder" title="Decorative LED Lighting Product Search" description="Search by product name, model, category, lighting effect, application or specification. If you cannot find an exact match, send us your requirements for an OEM/ODM recommendation."/>
     <ProductSearchForm initialQuery={query} resultCount={results.length}/>
     <div className="product-search-summary">{query?<><strong>{results.length}</strong> results for “{query}”</>:<>Popular and recently published products</>}</div>
     {results.length?<div className="product-search-results">{results.map(product=>{

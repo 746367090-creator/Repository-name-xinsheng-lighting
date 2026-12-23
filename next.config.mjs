@@ -4,6 +4,11 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: "/products/abc",
+        destination: "/products/XSH-XKLQ9",
+        statusCode: 301,
+      },
+      {
         source: "/product/:path*",
         destination: "/products",
         statusCode: 301,

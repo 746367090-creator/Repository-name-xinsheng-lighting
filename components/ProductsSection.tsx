@@ -45,7 +45,7 @@ export default function ProductsSection({
   return <section className="section"><div className="container">
     <div className="section-head">
       {kicker && <div className="kicker">{kicker}</div>}
-      <h2>{title}</h2>
+      <h1>{title}</h1>
       {descriptionHtml && <div className="section-description-rich" dangerouslySetInnerHTML={{ __html: descriptionHtml.replace(/\n/g, "<br/>") }} />}
     </div>
 

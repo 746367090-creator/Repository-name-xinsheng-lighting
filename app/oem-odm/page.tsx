@@ -8,7 +8,8 @@ import FAQAccordion from "@/components/FAQAccordion";
 import ContactForm from "@/components/ContactForm";
 import OEMWorkflow from "@/components/OEMWorkflow";
 import type { QA } from "@/lib/types";
-export const metadata = {title:"OEM & ODM Lighting Manufacturer for Global Brands",description:"Lighting product development, customization, manufacturing, quality assurance and project support for global brands, importers and retailers.",alternates:{canonical:"/oem-odm"}};
+import { seoTitle } from "@/lib/seo-meta";
+export const metadata = {title:seoTitle("OEM & ODM Lighting Manufacturer for Global Brands",40),description:"Lighting product development, customization, manufacturing, quality assurance and project support for global brands, importers and retailers.",alternates:{canonical:"/oem-odm"}};
 const blocks = [
   ["Product Development", "Discuss your concept, product design, functions and sample requirements. Our team reviews feasibility and defines the development scope, including any work that needs specialist partners."],
   ["Customization Options", "Explore product appearance, colors, lighting effects, controls, materials, branding and packaging. Available options depend on the product and project requirements."],

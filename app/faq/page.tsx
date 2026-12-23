@@ -5,6 +5,7 @@ import SectionHead from "@/components/SectionHead";
 import { getContentEntries, getPage } from "@/lib/queries";
 import { pageFAQs } from "@/lib/faq";
 import { siteOrigin } from "@/lib/indexing";
+import { seoBrandedTitle, seoDescription } from "@/lib/seo-meta";
 
 const defaults=[
   {title:"General Questions",items:[
@@ -20,15 +21,15 @@ const defaults=[
 export async function generateMetadata(){
   const page=await getPage("faq");
   const content=(page?.content||{}) as Record<string,unknown>;
-  const title=String(content.page_seo_title||"LED Lighting FAQ | XINSHERN");
-  const description=String(content.page_seo_description||"Answers about XINSHERN decorative LED lighting, OEM/ODM customization, MOQ, samples, quality control, lead time and delivery.");
+  const title=seoBrandedTitle(String(content.page_seo_title||"LED Lighting FAQ"));
+  const description=seoDescription(String(content.page_seo_description||"Answers about XINSHERN decorative LED lighting, OEM/ODM customization, MOQ, samples, quality control, lead time and delivery."));
   const keywords=String(content.page_seo_keywords||"").split(",").map(x=>x.trim()).filter(Boolean);
   return {
     title: { absolute: title },
     description,
     keywords,
     alternates:{canonical:"/faq"},
-    openGraph:{title,description,url:"/faq",type:"website"},
+    openGraph:{title,description,url:"/faq",type:"website",images:["/og-image.jpg"]},
   };
 }
 
@@ -51,6 +52,6 @@ export default async function FAQ(){
     })),
   };
   return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
-    <section className="section"><div className="container"><SectionHead kicker={page?.eyebrow||"Help Center"} title={page?.heading||"Frequently Asked Questions"} description={String(page?.content?.faq_intro||"Answers to common questions about products, customization, samples, quality and delivery.")}/>{groups.map(g=><section key={g.title} style={{marginTop:55}}><h2>{g.title}</h2><FAQAccordion items={g.items||[]}/></section>)}</div></section>
+    <section className="section"><div className="container"><SectionHead as="h1" kicker={page?.eyebrow||"Help Center"} title={page?.heading||"Frequently Asked Questions"} description={String(page?.content?.faq_intro||"Answers to common questions about products, customization, samples, quality and delivery.")}/>{groups.map(g=><section key={g.title} style={{marginTop:55}}><h2>{g.title}</h2><FAQAccordion items={g.items||[]}/></section>)}</div></section>
   </>;
 }

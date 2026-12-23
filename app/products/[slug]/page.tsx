@@ -7,6 +7,7 @@ import ProductCard from "@/components/ProductCard";
 import FAQAccordion from "@/components/FAQAccordion";
 import { getProduct, getProducts } from "@/lib/queries";
 import { productGuide } from "@/lib/content-clusters";
+import { seoBrandedTitle, seoDescription } from "@/lib/seo-meta";
 
 const GUIDE_BY_PRODUCT:Record<string,{href:string;label:string}>={
   "10000-lux-sad-light-therapy-lamp-uv-free-full-spectrum-daylight-lamp-for-mood-sleep":{href:"/resources/sad-light-therapy-lamp-buying-guide",label:"SAD lamp buying guide →"},
@@ -18,10 +19,10 @@ const GUIDE_BY_PRODUCT:Record<string,{href:string;label:string}>={
 
 export async function generateStaticParams() {
   const products = await getProducts();
-  return products.map((product) => ({ slug: product.slug }));
+  return products.filter((product) => product.slug !== "abc").map((product) => ({ slug: product.slug }));
 }
 
-export async function generateMetadata({params}:{params:{slug:string}}){const p=await getProduct(params.slug);const t=p?.seo?.title||`${p?.model?`${p.model} `:""}${p?.name||"Product"}`;return p?{title:{absolute:t},description:p.seo?.description||p.short_description,keywords:p.seo?.keywords?.split(",").map((x:string)=>x.trim()).filter(Boolean),alternates:{canonical:p.seo?.canonical||`/products/${p.slug}`},openGraph:{title:t,description:p.seo?.description||p.short_description,url:`/products/${p.slug}`,images:p.media?.[0]?.url?[p.media[0].url]:[]}}:{title:"Product"}}
+export async function generateMetadata({params}:{params:{slug:string}}){const p=await getProduct(params.slug);if(!p)return{title:"Product"};const t=seoBrandedTitle(p.seo?.title||`${p.model?`${p.model} `:""}${p.name||"Product"}`);const d=seoDescription(p.seo?.description||p.short_description||"");const image=p.media?.[0]?.url||"/og-image.jpg";return{title:{absolute:t},description:d,keywords:p.seo?.keywords?.split(",").map((x:string)=>x.trim()).filter(Boolean),alternates:{canonical:p.seo?.canonical||`/products/${p.slug}`},openGraph:{title:t,description:d,url:`/products/${p.slug}`,images:[image]}}}
 
 export default async function ProductPage({params}:{params:{slug:string}}){
   const product=await getProduct(params.slug);if(!product)notFound();

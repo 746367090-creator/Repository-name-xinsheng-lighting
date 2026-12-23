@@ -7,8 +7,11 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import { getCategories, getSetting } from "@/lib/queries";
 import { getCategoryGroups, getCategoryMenuTree } from "@/lib/category-groups";
 import type { CategoryGroup } from "@/lib/category-groups";
+import { seoDescription, seoTitle } from "@/lib/seo-meta";
 
-export async function generateMetadata():Promise<Metadata>{const row=await getSetting("global_seo"),seo:any=row?.value||{};const title=seo.title||"Xinshern Lighting | LED Lighting Manufacturer",description=seo.description||"Shenzhen Xinshern Technology designs and manufactures festival, gift, ambient, home and custom lighting for global B2B buyers.",ogImage="/og-image.jpg";return{metadataBase:new URL(process.env.NEXT_PUBLIC_SITE_URL||"https://www.szxinshengtech.com"),title:{default:title,template:"%s | Xinshern Lighting"},description,keywords:String(seo.keywords||"LED lighting manufacturer, custom lighting factory, OEM lighting, gift lighting, festival lighting").split(",").map((x:string)=>x.trim()),alternates:{canonical:"/"},openGraph:{title,description,type:"website",images:[{url:ogImage,width:1200,height:630,alt:title}]},twitter:{card:"summary_large_image",title,description,images:[ogImage]}}}
+// Do NOT set a global canonical here: child pages without their own canonical
+// would inherit "/" and be treated as duplicates of the homepage.
+export async function generateMetadata():Promise<Metadata>{const row=await getSetting("global_seo"),seo:any=row?.value||{};const title=seoTitle(seo.title||"Xinshern Lighting | LED Lighting Manufacturer"),description=seoDescription(seo.description||"Shenzhen Xinshern Technology designs and manufactures festival, gift, ambient, home and custom lighting for global B2B buyers."),ogImage="/og-image.jpg";return{metadataBase:new URL(process.env.NEXT_PUBLIC_SITE_URL||"https://www.szxinshengtech.com"),title:{default:title,template:"%s | Xinshern Lighting"},description,keywords:String(seo.keywords||"LED lighting manufacturer, custom lighting factory, OEM lighting, gift lighting, festival lighting").split(",").map((x:string)=>x.trim()),openGraph:{title,description,type:"website",images:[{url:ogImage,width:1200,height:630,alt:title}]},twitter:{card:"summary_large_image",title,description,images:[ogImage]}}}
 
 export default async function RootLayout({children}:{children:React.ReactNode}){
   const [categoryRows,entity,groupConfig,menuTree]=await Promise.all([getCategories(),getSetting("company_entity"),getCategoryGroups(),getCategoryMenuTree()]);

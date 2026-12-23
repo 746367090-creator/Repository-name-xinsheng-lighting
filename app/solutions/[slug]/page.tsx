@@ -11,6 +11,7 @@ export async function generateStaticParams() {
 }
 import { siteOrigin } from "@/lib/indexing";
 import { clustersFor } from "@/lib/content-clusters";
+import { seoDescription, seoTitle } from "@/lib/seo-meta";
 
 function pathFor(entry: { type: string; slug: string }) {
   return `/${entry.type === "solution" ? "solutions" : "resources"}/${entry.slug}`;
@@ -19,12 +20,23 @@ function pathFor(entry: { type: string; slug: string }) {
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   const entry = await getContentEntry(params.slug);
   const canonical = entry ? pathFor(entry) : undefined;
+  // Keep the /solutions/ variant distinct from the /red-light-therapy-oem landing page.
+  const isOemSolution = canonical === "/solutions/red-light-therapy-oem";
+  const rawTitle = isOemSolution
+    ? "Red Light Therapy OEM Solutions for Wellness Brands"
+    : entry?.seo?.title || entry?.title || "";
+  const rawDescription = isOemSolution
+    ? "Explore OEM/ODM red light therapy solutions: 660nm and 850nm panel options, private labeling and custom programs for wellness brands."
+    : entry?.seo?.description || entry?.excerpt || "";
+  const title = seoTitle(rawTitle, 40);
+  const description = seoDescription(rawDescription);
+  const image = entry?.cover_url || "/og-image.jpg";
   return {
-    title: entry?.seo?.title || entry?.title,
-    description: entry?.seo?.description || entry?.excerpt,
+    title,
+    description,
     keywords: entry?.seo?.keywords?.split(",").map((item: string) => item.trim()).filter(Boolean),
     alternates: canonical ? { canonical } : undefined,
-    openGraph: entry ? { title: entry.seo?.title || entry.title, description: entry.seo?.description || entry.excerpt, url: canonical } : undefined,
+    openGraph: entry ? { title, description, url: canonical, images: [image] } : undefined,
   };
 }
 

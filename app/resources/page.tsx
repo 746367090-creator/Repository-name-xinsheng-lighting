@@ -90,6 +90,7 @@ export default async function Resources() {
       <div className="container">
         <div className="resources-intro">
           <SectionHead
+            as="h1"
             kicker={page?.eyebrow || "Buyer Resources"}
             title={page?.heading || "LED Lighting Sourcing Guides & Resources"}
             description={
