@@ -21,7 +21,8 @@ export function seoTitle(raw: string, max = MAX_TITLE): string {
 export function seoDescription(raw: string, max = MAX_DESC): string {
   let s = String(raw || "").replace(/\s+/g, " ").trim();
   if (s.length <= max) return s;
-  const cut = s.slice(0, max);
+  const limit = max - 3;
+  const cut = s.slice(0, limit);
   const space = cut.lastIndexOf(" ");
   const body = (space > 80 ? cut.slice(0, space) : cut).replace(/[\s,;:\-–]+$/, "").trim();
   return `${body}...`;

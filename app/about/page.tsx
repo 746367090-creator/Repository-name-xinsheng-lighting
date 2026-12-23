@@ -3,7 +3,7 @@ import GalleryCarousel from "@/components/GalleryCarousel";
 import AboutCarousel from "@/components/AboutCarousel";
 import SectionHead from "@/components/SectionHead";
 import { aboutCards, aboutDefaults } from "@/lib/about";
-export const metadata={title:"About Us",alternates:{canonical:"/about"}};
+export const metadata={title:"About Us",description:"Meet XINSHERN, a Shenzhen decorative LED lighting manufacturer with in-house design, engineering and OEM/ODM production for global brands.",alternates:{canonical:"/about"}};
 export const dynamic = "force-static";
 export const revalidate=120;
 export default async function About(){

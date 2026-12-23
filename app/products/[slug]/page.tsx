@@ -22,7 +22,7 @@ export async function generateStaticParams() {
   return products.filter((product) => product.slug !== "abc").map((product) => ({ slug: product.slug }));
 }
 
-export async function generateMetadata({params}:{params:{slug:string}}){const p=await getProduct(params.slug);if(!p)return{title:"Product"};const t=seoBrandedTitle(p.seo?.title||`${p.model?`${p.model} `:""}${p.name||"Product"}`);const d=seoDescription(p.seo?.description||p.short_description||"");const image=p.media?.[0]?.url||"/og-image.jpg";return{title:{absolute:t},description:d,keywords:p.seo?.keywords?.split(",").map((x:string)=>x.trim()).filter(Boolean),alternates:{canonical:p.seo?.canonical||`/products/${p.slug}`},openGraph:{title:t,description:d,url:`/products/${p.slug}`,images:[image]}}}
+export async function generateMetadata({params}:{params:{slug:string}}){const p=await getProduct(params.slug);if(!p)return{title:"Product"};const t=seoBrandedTitle(p.seo?.title||`${p.model?`${p.model} `:""}${p.name||"Product"}`);const d=seoDescription(p.seo?.description||p.short_description||"");const image=p.media?.[0]?.url||"/og-image.jpg";return{title:{absolute:t},description:d,keywords:p.seo?.keywords?.split(",").map((x:string)=>x.trim()).filter(Boolean),alternates:{canonical:`/products/${p.slug}`},openGraph:{title:t,description:d,url:`/products/${p.slug}`,images:[image]}}}
 
 export default async function ProductPage({params}:{params:{slug:string}}){
   const product=await getProduct(params.slug);if(!product)notFound();

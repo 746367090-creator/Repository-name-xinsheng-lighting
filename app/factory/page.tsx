@@ -6,7 +6,7 @@ import GalleryCarousel from "@/components/GalleryCarousel";
 import ProjectCTA from "@/components/ProjectCTA";
 import RichContent from "@/components/RichContent";
 
-export const metadata = { title: "Factory", alternates: { canonical: "/factory" } };
+export const metadata = { title: "Factory", description: "Inside the XINSHERN LED lighting factory: production lines, quality inspection, sample development and export packing for wholesale and OEM orders.", alternates: { canonical: "/factory" } };
 
 function youtubeEmbedUrl(value: string) {
   try {
