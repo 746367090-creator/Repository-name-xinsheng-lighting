@@ -1,4 +1,5 @@
-export const revalidate = 3600;
+export const dynamic = "force-static";
+export const revalidate = 120;
 import Link from "next/link";
 import SectionHead from "@/components/SectionHead";
 import ContentGrid from "@/components/ContentGrid";

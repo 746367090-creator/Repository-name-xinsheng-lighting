@@ -11,7 +11,8 @@ import ContactForm from "@/components/ContactForm";
 import CustomerCarousel from "@/components/CustomerCarousel";
 import ProductCarousel from "@/components/ProductCarousel";
 import type { QA } from "@/lib/types";
-export const revalidate = 60;
+export const dynamic = "force-static";
+export const revalidate = 120;
 const capabilities = [
   [Cog,"Product development","Discuss the design brief, sample requirements and specifications for your product."],
   [Factory,"Manufacturing process","Review the equipment and production steps relevant to your order."],

@@ -1,4 +1,5 @@
-export const revalidate = 3600;
+export const dynamic = "force-static";
+export const revalidate = 120;
 import FAQAccordion from "@/components/FAQAccordion";
 import SectionHead from "@/components/SectionHead";
 import { getContentEntries, getPage } from "@/lib/queries";

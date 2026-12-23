@@ -1,4 +1,5 @@
-export const revalidate = 3600;
+export const dynamic = "force-static";
+export const revalidate = 120;
 import SectionHead from "@/components/SectionHead";
 import SmartVideo from "@/components/SmartVideo";
 import { getGallery, getPage } from "@/lib/queries";

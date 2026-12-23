@@ -1,4 +1,5 @@
-export const revalidate = 3600;
+export const dynamic = "force-static";
+export const revalidate = 120;
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import MediaGallery from "@/components/MediaGallery";
@@ -14,6 +15,11 @@ const GUIDE_BY_PRODUCT:Record<string,{href:string;label:string}>={
   "christmas-outdoor-laser-projector-holiday-garden-light":{href:"/resources/christmas-projector-lights-buying-guide",label:"Christmas projector guide →"},
   "xsh-hs2608":{href:"/resources/christmas-projector-lights-buying-guide",label:"Christmas projector guide →"},
 };
+
+export async function generateStaticParams() {
+  const products = await getProducts();
+  return products.map((product) => ({ slug: product.slug }));
+}
 
 export async function generateMetadata({params}:{params:{slug:string}}){const p=await getProduct(params.slug);const t=p?.seo?.title||`${p?.model?`${p.model} `:""}${p?.name||"Product"}`;return p?{title:{absolute:t},description:p.seo?.description||p.short_description,keywords:p.seo?.keywords?.split(",").map((x:string)=>x.trim()).filter(Boolean),alternates:{canonical:p.seo?.canonical||`/products/${p.slug}`},openGraph:{title:t,description:p.seo?.description||p.short_description,url:`/products/${p.slug}`,images:p.media?.[0]?.url?[p.media[0].url]:[]}}:{title:"Product"}}
 

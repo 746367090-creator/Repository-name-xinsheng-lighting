@@ -1,9 +1,14 @@
-export const revalidate = 3600;
+export const dynamic = "force-static";
+export const revalidate = 120;
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import FAQAccordion from "@/components/FAQAccordion";
 import RichContent from "@/components/RichContent";
-import { getContentEntry } from "@/lib/queries";
+import { getContentEntries, getContentEntry } from "@/lib/queries";
+export async function generateStaticParams() {
+  const entries = await getContentEntries();
+  return entries.map((entry) => ({ slug: entry.slug }));
+}
 import { siteOrigin } from "@/lib/indexing";
 import { clustersFor } from "@/lib/content-clusters";
 

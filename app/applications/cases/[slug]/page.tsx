@@ -1,7 +1,12 @@
-export const revalidate = 3600;
+export const dynamic = "force-static";
+export const revalidate = 120;
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getContentEntry } from "@/lib/queries";
+import { getContentEntries, getContentEntry } from "@/lib/queries";
+export async function generateStaticParams() {
+  const entries = await getContentEntries("case");
+  return entries.map((entry) => ({ slug: entry.slug }));
+}
 import RichContent from "@/components/RichContent";
 import FAQAccordion from "@/components/FAQAccordion";
 

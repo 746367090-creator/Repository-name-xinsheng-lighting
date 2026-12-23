@@ -1,4 +1,5 @@
-export const revalidate = 3600;
+export const dynamic = "force-static";
+export const revalidate = 120;
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import FAQAccordion from "@/components/FAQAccordion";

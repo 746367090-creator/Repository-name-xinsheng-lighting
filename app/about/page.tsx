@@ -4,7 +4,8 @@ import AboutCarousel from "@/components/AboutCarousel";
 import SectionHead from "@/components/SectionHead";
 import { aboutCards, aboutDefaults } from "@/lib/about";
 export const metadata={title:"About Us",alternates:{canonical:"/about"}};
-export const revalidate=60;
+export const dynamic = "force-static";
+export const revalidate=120;
 export default async function About(){
   const [page,media]=await Promise.all([getPage("about"),getGallery("customer")]);
   const content=page?.content||{};
