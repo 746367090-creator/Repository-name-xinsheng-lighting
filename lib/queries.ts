@@ -45,7 +45,14 @@ export async function getProduct(slug: string, includeDrafts=false) {
   if (!supabase) return fallbackProducts.find(p=>p.slug.toLowerCase()===requested.toLowerCase()||p.model?.toLowerCase()===requested.toLowerCase()) || null;
   let query = supabase.from("products").select("*").or(`slug.ilike.${requested},model.ilike.${requested}`);
   if (!includeDrafts) query = query.eq("status", "published");
-  const { data } = await query.limit(1).maybeSingle(); return (data as Product | null) || fallbackProducts.find(p=>p.slug.toLowerCase()===requested.toLowerCase()||p.model?.toLowerCase()===requested.toLowerCase()) || null;
+  // Prefer an exact slug match: two products can share a model number, and a
+  // model-only match used to let /products/XSH-XKLQ9 render the wrong product.
+  const { data } = await query.limit(10);
+  const rows = (data || []) as Product[];
+  return rows.find(p => p.slug.toLowerCase() === requested.toLowerCase())
+    || rows[0]
+    || fallbackProducts.find(p=>p.slug.toLowerCase()===requested.toLowerCase()||p.model?.toLowerCase()===requested.toLowerCase())
+    || null;
 }
 export async function getProductById(id: string) {
   const supabase=createClient(); if(!supabase) return fallbackProducts.find(p=>p.id===id)||null;

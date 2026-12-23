@@ -5,7 +5,7 @@ const nextConfig = {
     return [
       {
         source: "/products/abc",
-        destination: "/products/XSH-XKLQ9",
+        destination: "/products/egg-shaped-aurora-vortex-galaxy-projector",
         statusCode: 301,
       },
       {
