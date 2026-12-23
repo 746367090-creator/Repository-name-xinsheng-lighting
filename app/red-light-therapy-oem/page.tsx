@@ -65,7 +65,6 @@ export default async function RedLightTherapyOemPage() {
       brand: { "@type": "Brand", name: "XINSHERN" },
       manufacturer: provider,
       category: product.category,
-      offers: { "@type": "Offer", url: `${base}/products/${product.slug}`, availability: "https://schema.org/InStock", priceCurrency: "USD", businessFunction: "http://purl.org/goodrelations/v1#Sell", seller: provider },
     });
   }
   if (entry.faqs?.length) {
