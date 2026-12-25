@@ -161,8 +161,8 @@ Content will be published soon.
 <>
 <section id="case" className="section">
 <div className="application-section-head">
-<h2>Project Cases</h2>
-<p>Real projects delivered for global brands with customized LED lighting solutions.</p>
+<h2>OEM/ODM Lighting Project Cases</h2>
+<p>Explore lighting applications, product development projects and customization examples for different markets. Discover how XINSHERN supports customers with product solutions and manufacturing cooperation.</p>
 </div>
 <ContentGrid
 items={caseEntries.slice(0,3)}
