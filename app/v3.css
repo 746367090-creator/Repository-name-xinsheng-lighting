@@ -1194,13 +1194,21 @@
   .site-header.header-auto-hide{position:fixed;left:0;right:0;top:0;background:transparent;border-bottom:0;backdrop-filter:none;transform:translateY(-100%);opacity:0;pointer-events:none;transition:transform .26s ease,opacity .26s ease,background .2s ease}
   .site-header.header-auto-hide.header-revealed{transform:translateY(0);opacity:1;pointer-events:auto;background:rgba(250,248,245,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
 }
-/* Products mega menu: seamless panel without outer frame */
-.mega-menu.products-mega{border:0;border-radius:0;box-shadow:none;background:var(--cream)}
-
 /* Homepage immersive header: hidden on first screen, reveals on top hover or after scroll */
 @media(min-width:981px){
   .site-header.header-auto-hide{position:fixed;left:0;right:0;top:0;background:transparent;border-bottom:0;backdrop-filter:none;transform:translateY(-100%);opacity:0;pointer-events:none;transition:transform .26s ease,opacity .26s ease,background .2s ease}
   .site-header.header-auto-hide.header-revealed{transform:translateY(0);opacity:1;pointer-events:auto;background:rgba(250,248,245,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
 }
-/* Products mega menu: seamless panel without outer frame */
-.mega-menu.products-mega{border:0;border-radius:0;box-shadow:none;background:var(--cream)}
+/* Products mega menu: fully transparent, floating directly over the hero */
+.mega-menu.products-mega{border:0;border-radius:0;box-shadow:none;background:transparent}
+.products-mega .mega-feature-link{border:0;border-radius:0;background:transparent;box-shadow:none;text-shadow:0 1px 10px rgba(255,255,255,.95),0 0 18px rgba(255,255,255,.85)}
+.products-mega .mega-feature-link:hover{border:0;box-shadow:none;transform:translateY(-1px)}
+.products-mega .mega-feature-kicker,.products-mega .mega-feature-sub,.products-mega .mega-column-label{text-shadow:0 1px 10px rgba(255,255,255,.95),0 0 16px rgba(255,255,255,.8)}
+.products-mega .pm-level1-link{border:0;border-radius:0;background:transparent;text-shadow:0 1px 10px rgba(255,255,255,.95),0 0 16px rgba(255,255,255,.8)}
+.products-mega .pm-item:hover>.pm-level1-link,.products-mega .pm-item:focus-within>.pm-level1-link{border:0;background:rgba(255,255,255,.22);box-shadow:none}
+/* Fade the hero copy while the transparent products menu floats over it */
+@media(min-width:981px){
+  .home-hero .hero-copy{transition:opacity .22s ease}
+  body:has(.nav-dropdown:hover .mega-menu.products-mega) .home-hero .hero-copy,
+  body:has(.nav-dropdown:focus-within .mega-menu.products-mega) .home-hero .hero-copy{opacity:0;pointer-events:none}
+}

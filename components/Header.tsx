@@ -20,7 +20,7 @@ export default function Header({ categories, groups = [], menuTree = [] }: { cat
     const onMove = (event: MouseEvent) => {
       if (window.scrollY > 120) { setRevealed(true); return; }
       const el = headerRef.current;
-      if (event.clientY <= 24 || (el && el.contains(event.target as Node))) setRevealed(true);
+      if (event.clientY <= 36 || (el && el.contains(event.target as Node))) setRevealed(true);
       else if (event.clientY > 110) setRevealed(false);
     };
     const onScroll = () => setRevealed(window.scrollY > 120);
