@@ -2,6 +2,7 @@
 import{createClient}from"@/lib/supabase/server";import{revalidatePath}from"next/cache";import{redirect}from"next/navigation";import type{MediaItem,Spec,QA}from"@/lib/types";
 import type{CategoryChildrenMap,L2Category}from"@/lib/category-groups-shared";
 import { homepageFields } from "@/lib/homepage";
+import { evaluateInquiry, type InquiryCandidate } from "@/lib/inquiry-guard";
 import { notifyPublicPaths } from "@/lib/indexing";
 export type ProductActionState={error?:string};
 
@@ -196,6 +197,23 @@ export async function saveContentEntry(form:FormData){const s=requiredClient();c
 export async function deleteContentEntry(id:string){const s=requiredClient();await s.from("content_entries").delete().eq("id",id);revalidatePath("/");revalidatePath("/solutions");revalidatePath("/resources");revalidatePath("/faq")}
 export async function saveSetting(key:string,form:FormData){const s=requiredClient();const value:Record<string,string>={};for(const[name,val]of form.entries())if(typeof val==="string")value[name]=val;const{error}=await s.from("site_settings").upsert({key,value});if(error)throw error;revalidatePath("/");redirect("/admin/seo")}
 export async function updateInquiryStatus(id:string,form:FormData){const status=String(form.get("status")||"new");const allowed=["new","contacted","quotation","sample","negotiation","won","lost","spam"];if(!allowed.includes(status))throw new Error("Invalid inquiry status.");const s=requiredClient();const{error}=await s.from("inquiries").update({status,spam_marked_at:status==="spam"?new Date().toISOString():null}).eq("id",id);if(error)throw error;revalidatePath("/admin/inquiries")}
+
+export async function cleanupSpamInquiries(){
+	const s=requiredClient();
+	const {data:{user},error:authError}=await s.auth.getUser();
+	if(authError||!user)throw new Error("Please sign in again.");
+	const now=new Date().toISOString();
+	const {data:rows,error:readError}=await s.from("inquiries").select("*").or("status.eq.new,status.is.null").limit(500);
+	if(readError)throw readError;
+	const spamIds=(rows||[]).filter((row)=>evaluateInquiry(row as InquiryCandidate)).map((row)=>row.id);
+	if(spamIds.length){
+		const {error}=await s.from("inquiries").update({status:"spam",spam_marked_at:now}).in("id",spamIds);
+		if(error)throw error;
+	}
+	const {error:legacyError}=await s.from("inquiries").update({spam_marked_at:now}).eq("status","spam").is("spam_marked_at",null);
+	if(legacyError)throw legacyError;
+	revalidatePath("/admin/inquiries");
+}
 
 export async function saveApplicationScene(form:FormData){
  const client=requiredClient();const {data:auth,error:authError}=await client.auth.getUser();if(authError||!auth.user)throw new Error("Please sign in again.");
