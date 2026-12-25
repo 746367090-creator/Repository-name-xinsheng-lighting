@@ -1205,7 +1205,9 @@
 .products-mega .mega-feature-link:hover{border:0;box-shadow:none;transform:translateY(-1px)}
 .products-mega .mega-feature-kicker,.products-mega .mega-feature-sub,.products-mega .mega-column-label{text-shadow:0 1px 10px rgba(255,255,255,.95),0 0 16px rgba(255,255,255,.8)}
 .products-mega .pm-level1-link{border:0;border-radius:0;background:transparent;text-shadow:0 1px 10px rgba(255,255,255,.95),0 0 16px rgba(255,255,255,.8)}
-.products-mega .pm-item:hover>.pm-level1-link,.products-mega .pm-item:focus-within>.pm-level1-link{border:0;background:rgba(255,255,255,.22);box-shadow:none}
+.products-mega .pm-item:hover>.pm-level1-link,.products-mega .pm-item:focus-within>.pm-level1-link{border:0;background:transparent;box-shadow:none;color:var(--orange-2);transform:translateY(-1px)}
+.products-mega .mega-feature-kicker,.products-mega .mega-feature-sub,.products-mega .mega-column-label,.products-mega .pm-level1-link,.products-mega .pm-level2 a{color:var(--orange);text-shadow:0 1px 2px rgba(20,10,0,.35),0 1px 10px rgba(255,255,255,.95),0 0 18px rgba(255,255,255,.9)}
+.products-mega .pm-level2{border:0;border-radius:0;background:transparent;box-shadow:none}
 /* Fade the hero copy while the transparent products menu floats over it */
 @media(min-width:981px){
   .home-hero .hero-copy{transition:opacity .22s ease}
