@@ -1194,20 +1194,5 @@
   .site-header.header-auto-hide{position:fixed;left:0;right:0;top:0;background:transparent;border-bottom:0;backdrop-filter:none;transform:translateY(-100%);opacity:0;pointer-events:none;transition:transform .26s ease,opacity .26s ease,background .2s ease}
   .site-header.header-auto-hide.header-revealed{transform:translateY(0);opacity:1;pointer-events:auto;background:rgba(250,248,245,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
 }
-/* Products mega menu: feathered light halo, no frame, deep ink text with orange accent */
-.mega-menu.products-mega{border:0;border-radius:0;box-shadow:none;background:radial-gradient(ellipse 65% 130% at 30% 0%,rgba(250,248,245,.88),rgba(250,248,245,.5) 55%,transparent 88%)}
-.products-mega .mega-feature-link{border:0;border-radius:0;background:transparent;box-shadow:none;color:#1a1510;text-shadow:0 1px 12px rgba(255,255,255,.95)}
-.products-mega .mega-feature-link strong{color:var(--orange)}
-.products-mega .mega-feature-link:hover{border:0;box-shadow:none;transform:translateY(-1px)}
-.products-mega .mega-feature-kicker,.products-mega .mega-column-label{color:#8a6a4f;text-shadow:0 1px 10px rgba(255,255,255,.95)}
-.products-mega .mega-feature-sub{color:#6e5c4c;text-shadow:0 1px 10px rgba(255,255,255,.95)}
-.products-mega .pm-level1-link{border:0;border-radius:0;background:transparent;color:#1a1510;text-shadow:0 1px 12px rgba(255,255,255,.95)}
-.products-mega .pm-item:hover>.pm-level1-link,.products-mega .pm-item:focus-within>.pm-level1-link{border:0;background:transparent;box-shadow:none;color:var(--orange);transform:translateY(-1px)}
-.products-mega .pm-level2{border:0;border-radius:0;background:transparent;box-shadow:none}
-.products-mega .pm-level2 a{color:#1a1510;text-shadow:0 1px 10px rgba(255,255,255,.95)}
-/* Fade the hero copy while the products menu floats over it */
-@media(min-width:981px){
-  .home-hero .hero-copy{transition:opacity .22s ease}
-  body:has(.nav-dropdown:hover .mega-menu.products-mega) .home-hero .hero-copy,
-  body:has(.nav-dropdown:focus-within .mega-menu.products-mega) .home-hero .hero-copy{opacity:0;pointer-events:none}
-}
+/* Products mega menu: restore framed card panel */
+.mega-menu.products-mega{border:1px solid var(--line);border-radius:18px;box-shadow:0 22px 65px rgba(55,35,15,.14);background:#fffdfa}
