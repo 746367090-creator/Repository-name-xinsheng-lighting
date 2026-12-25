@@ -162,7 +162,7 @@ Content will be published soon.
 <section id="case" className="section">
 <div className="application-section-head">
 <h2>OEM/ODM Lighting Project Cases</h2>
-<p>Explore lighting applications, product development projects and customization examples for different markets. Discover how XINSHERN supports customers with product solutions and manufacturing cooperation.</p>
+<p>Explore lighting applications, product development projects and customization examples for different markets. Discover how XINSHERN supports customers with product solutions and manufacturing cooperation—from silicone night lights and rechargeable table lamps to IP65 outdoor projectors, with flexible private-label packaging, molding and certification support.</p>
 </div>
 <ContentGrid
 items={caseEntries.slice(0,3)}

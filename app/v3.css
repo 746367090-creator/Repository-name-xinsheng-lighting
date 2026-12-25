@@ -678,7 +678,56 @@
 @media(max-width:900px){
 
 .case-grid{
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:14px;
+}
+
+.case-card-image{
+ height:155px;
+}
+
+.case-card-body{
+ padding:15px;
+}
+
+.case-card-body h2{
+ font-size:16px;
+ margin:8px 0;
+}
+
+.case-card-body p{
+ font-size:13px;
+ line-height:1.55;
+}
+
+.case-card-body span{
+ margin-top:10px;
+ font-size:13px;
+}
+
+}
+
+@media(max-width:640px){
+
+.case-grid{
  grid-template-columns:1fr;
+ gap:22px;
+}
+
+.case-card-image{
+ height:240px;
+}
+
+.case-card-body{
+ padding:22px;
+}
+
+.case-card-body h2{
+ font-size:20px;
+}
+
+.case-card-body p{
+ font-size:15px;
 }
 
 }
