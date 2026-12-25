@@ -1188,3 +1188,19 @@
 .topic-cluster-links li{margin:0;padding:0}
 .topic-cluster-links a{color:var(--orange);font-size:14.5px;text-decoration:none;border:0;padding:0;background:none}
 .topic-cluster-links a:hover{text-decoration:underline}
+
+/* Homepage immersive header: hidden on first screen, reveals on top hover or after scroll */
+@media(min-width:981px){
+  .site-header.header-auto-hide{position:fixed;left:0;right:0;top:0;background:transparent;border-bottom:0;backdrop-filter:none;transform:translateY(-100%);opacity:0;pointer-events:none;transition:transform .26s ease,opacity .26s ease,background .2s ease}
+  .site-header.header-auto-hide.header-revealed{transform:translateY(0);opacity:1;pointer-events:auto;background:rgba(250,248,245,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+}
+/* Products mega menu: seamless panel without outer frame */
+.mega-menu.products-mega{border:0;border-radius:0;box-shadow:none;background:var(--cream)}
+
+/* Homepage immersive header: hidden on first screen, reveals on top hover or after scroll */
+@media(min-width:981px){
+  .site-header.header-auto-hide{position:fixed;left:0;right:0;top:0;background:transparent;border-bottom:0;backdrop-filter:none;transform:translateY(-100%);opacity:0;pointer-events:none;transition:transform .26s ease,opacity .26s ease,background .2s ease}
+  .site-header.header-auto-hide.header-revealed{transform:translateY(0);opacity:1;pointer-events:auto;background:rgba(250,248,245,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+}
+/* Products mega menu: seamless panel without outer frame */
+.mega-menu.products-mega{border:0;border-radius:0;box-shadow:none;background:var(--cream)}

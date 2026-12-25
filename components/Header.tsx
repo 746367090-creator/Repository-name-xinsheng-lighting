@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { Menu, X, ArrowRight } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import LanguageSwitcher from "./LanguageSwitcher";
 const links = [["/", "Home"], ["/oem-odm", "OEM / ODM"], ["/factory", "Factory"], ["/applications", "Applications"], ["/search", "Product Search"], ["/about", "About Us"], ["/resources", "Resources"]];
@@ -12,6 +12,23 @@ export default function Header({ categories, groups = [], menuTree = [] }: { cat
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
   const pathname = usePathname();
+  const isHome = pathname === "/";
+  const headerRef = useRef<HTMLElement>(null);
+  const [revealed, setRevealed] = useState(false);
+  useEffect(() => {
+    if (!isHome) return;
+    const onMove = (event: MouseEvent) => {
+      if (window.scrollY > 120) { setRevealed(true); return; }
+      const el = headerRef.current;
+      if (event.clientY <= 24 || (el && el.contains(event.target as Node))) setRevealed(true);
+      else if (event.clientY > 110) setRevealed(false);
+    };
+    const onScroll = () => setRevealed(window.scrollY > 120);
+    window.addEventListener("mousemove", onMove, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => { window.removeEventListener("mousemove", onMove); window.removeEventListener("scroll", onScroll); };
+  }, [isHome]);
   const categoryHref = (name: string) => `/products?category=${encodeURIComponent(name)}`;
   // Ordered level-1 categories come from menuTree (admin sort_order). Fall back
   // to the legacy categories list if menuTree is unavailable.
@@ -21,7 +38,7 @@ export default function Header({ categories, groups = [], menuTree = [] }: { cat
         name,
         children: (groups.find(group => group.name === name)?.children) || [],
       }));
-  return <header className="site-header"><div className="container header-inner">
+  return <header ref={headerRef} className={`site-header${isHome ? " header-auto-hide" : ""}${isHome && revealed ? " header-revealed" : ""}`}><div className="container header-inner">
     <Link href="/" className="logo brand-image-link"><img src="/xinshern-logo.jpg" alt="XINSHERN Lighting"/></Link>
     <nav className="desktop-nav" aria-label="Main navigation">
       <Link href="/" aria-current={pathname === "/" ? "page" : undefined}>Home</Link>
