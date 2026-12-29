@@ -56,9 +56,9 @@ export default function Header({ categories, groups = [], menuTree = [] }: { cat
             <nav className="pm-level1" aria-label="Product categories">
               {tree.map(item => (
                 <div className={`pm-item${item.children.length ? " pm-has-children" : ""}`} key={item.name}>
-                  <Link className="pm-level1-link" href={categoryHref(item.name)}>{item.name}</Link>
+                  <Link className="pm-level1-link" href={categoryHref(item.name)} prefetch={false}>{item.name}</Link>
                   {item.children.length > 0 && <div className="pm-level2">
-                    {item.children.map(child => <Link key={child} href={categoryHref(child)}>{child}</Link>)}
+                    {item.children.map(child => <Link key={child} href={categoryHref(child)} prefetch={false}>{child}</Link>)}
                   </div>}
                 </div>
               ))}
