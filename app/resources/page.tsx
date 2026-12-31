@@ -7,12 +7,15 @@ import FAQAccordion from "@/components/FAQAccordion";
 import { getContentEntries, getGallery, getPage, getNews } from "@/lib/queries";
 import { pageFAQs } from "@/lib/faq";
 
-export const metadata = {
-  title: "LED Lighting Sourcing Guides & Resources",
-  description:
-    "Buyer guides, company news, purchasing FAQs and product catalogs for global LED lighting buyers.",
-  alternates: { canonical: "/resources" }
-};
+import { pageMetadata } from "@/lib/page-metadata";
+
+export async function generateMetadata() {
+  return pageMetadata(
+    "resources",
+    "LED Lighting Buying Guides & Resources",
+    "Buyer guides, company news, purchasing FAQs and product catalogs for global LED lighting buyers."
+  );
+}
 
 const defaultFAQs = [
   {

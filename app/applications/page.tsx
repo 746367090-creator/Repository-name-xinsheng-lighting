@@ -5,13 +5,15 @@ import { getContentEntries, getGallery, getPage } from "@/lib/queries";
 import ApplicationsView from "@/components/ApplicationsView";
 import ApplicationsClient from "@/components/ApplicationsClient";
 import sanitizeHtml from "sanitize-html";
-import { seoTitle } from "@/lib/seo-meta";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata = {
-  title: seoTitle("Lighting Applications & OEM/ODM Solutions", 40),
-  description: "Explore LED lighting application scenarios, project cases and OEM/ODM customization for retail, hospitality, outdoor and residential markets.",
-  alternates: { canonical: "/applications" }
-};
+export async function generateMetadata() {
+  return pageMetadata(
+    "applications",
+    "LED Lighting Applications & Cases",
+    "Explore LED lighting application scenarios, project cases and OEM/ODM customization for retail, hospitality, outdoor and residential markets."
+  );
+}
 
 export default async function Applications() {
   const [page, caseEntries, guideEntries, scenes] = await Promise.all([
